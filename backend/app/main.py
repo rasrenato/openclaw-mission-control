@@ -491,13 +491,13 @@ install_error_handling(app)
     responses={
         status.HTTP_200_OK: {
             "description": "Service is alive.",
-            "content": {"application/json": {"example": {"ok": True}}},
+            "content": {"application/json": {"example": {"ok": True, "profile": "solo"}}},
         }
     },
 )
 def health() -> HealthStatusResponse:
     """Lightweight liveness probe endpoint."""
-    return HealthStatusResponse(ok=True)
+    return HealthStatusResponse(ok=True, profile=settings.mission_control_profile.value)
 
 
 @app.get(
@@ -509,13 +509,13 @@ def health() -> HealthStatusResponse:
     responses={
         status.HTTP_200_OK: {
             "description": "Service is alive.",
-            "content": {"application/json": {"example": {"ok": True}}},
+            "content": {"application/json": {"example": {"ok": True, "profile": "solo"}}},
         }
     },
 )
 def healthz() -> HealthStatusResponse:
     """Alias liveness probe endpoint for platform compatibility."""
-    return HealthStatusResponse(ok=True)
+    return HealthStatusResponse(ok=True, profile=settings.mission_control_profile.value)
 
 
 @app.get(
@@ -527,13 +527,13 @@ def healthz() -> HealthStatusResponse:
     responses={
         status.HTTP_200_OK: {
             "description": "Service is ready.",
-            "content": {"application/json": {"example": {"ok": True}}},
+            "content": {"application/json": {"example": {"ok": True, "profile": "solo"}}},
         }
     },
 )
 def readyz() -> HealthStatusResponse:
     """Readiness probe endpoint for service orchestration checks."""
-    return HealthStatusResponse(ok=True)
+    return HealthStatusResponse(ok=True, profile=settings.mission_control_profile.value)
 
 
 api_v1 = APIRouter(prefix="/api/v1")

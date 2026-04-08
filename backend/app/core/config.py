@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
 from pathlib import Path
 from typing import Self
 from urllib.parse import urlparse
@@ -25,6 +26,12 @@ LOCAL_AUTH_TOKEN_PLACEHOLDERS = frozenset(
 )
 
 
+class MissionControlProfile(StrEnum):
+    SOLO = "solo"
+    TEAM = "team"
+    FULL = "full"
+
+
 class Settings(BaseSettings):
     """Typed runtime configuration sourced from environment variables."""
 
@@ -37,6 +44,7 @@ class Settings(BaseSettings):
     )
 
     environment: str = "dev"
+    mission_control_profile: MissionControlProfile = MissionControlProfile.FULL
     database_url: str = "postgresql+psycopg://postgres:postgres@localhost:5432/openclaw_agency"
 
     # Auth mode: "clerk" for Clerk JWT auth, "local" for shared bearer token auth.
