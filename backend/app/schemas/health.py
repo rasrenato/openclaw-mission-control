@@ -15,6 +15,11 @@ class HealthStatusResponse(SQLModel):
         description="Indicates whether the probe check succeeded.",
         examples=[True],
     )
+    profile: str | None = Field(
+        default=None,
+        description="Active Mission Control runtime profile.",
+        examples=["solo"],
+    )
 
 
 class AgentHealthStatusResponse(HealthStatusResponse):
