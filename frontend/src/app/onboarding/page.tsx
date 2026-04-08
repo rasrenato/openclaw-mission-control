@@ -118,10 +118,10 @@ export default function OnboardingPage() {
           <div className="w-full max-w-2xl rounded-xl border border-slate-200 bg-white shadow-sm">
             <div className="border-b border-slate-100 px-6 py-5">
               <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-                Mission Control profile
+                Solo operator profile
               </h1>
               <p className="mt-1 text-sm text-slate-600">
-                Sign in to configure your profile and timezone.
+                Sign in to configure your profile and timezone before entering the control plane.
               </p>
             </div>
             <div className="px-6 py-6">
@@ -141,10 +141,10 @@ export default function OnboardingPage() {
           <section className="w-full max-w-2xl rounded-xl border border-slate-200 bg-white shadow-sm">
             <div className="border-b border-slate-100 px-6 py-5">
               <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-                Mission Control profile
+                Solo operator profile
               </h1>
               <p className="mt-1 text-sm text-slate-600">
-                Configure your mission control settings and preferences.
+                Configure the minimum profile details needed to run Mission Control cleanly.
               </p>
             </div>
             <div className="px-6 py-6">
@@ -188,8 +188,7 @@ export default function OnboardingPage() {
                 <div className="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800 flex items-start gap-3">
                   <Info className="mt-0.5 h-4 w-4 text-blue-600" />
                   <p>
-                    <strong>Note:</strong> Your timezone is used to display all
-                    timestamps and schedule mission-critical events accurately.
+                    <strong>Note:</strong> Your timezone is used to display operational timestamps and schedule time-based events accurately.
                   </p>
                 </div>
 
@@ -206,7 +205,7 @@ export default function OnboardingPage() {
                     disabled={isLoading || requiredMissing}
                   >
                     <Save className="h-4 w-4" />
-                    {isLoading ? "Saving…" : "Save Profile"}
+                    {isLoading ? "Saving…" : "Save and enter control plane"}
                   </Button>
                   <button
                     type="button"
