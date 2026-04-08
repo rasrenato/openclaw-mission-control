@@ -8,6 +8,8 @@ It provides a control plane for boards, tasks, agents, approvals, and (optionall
 
 ## Quickstart (Docker Compose)
 
+If you are deploying on a single VPS as a solo operator, read [`../deployment/solo-operator-vps.md`](../deployment/solo-operator-vps.md) before using the general quickstart.
+
 From repo root:
 
 ```bash
