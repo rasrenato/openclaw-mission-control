@@ -36,14 +36,14 @@ export function LandingHero() {
         <div className="hero-content">
           <div className="hero-label">OpenClaw Mission Control</div>
           <h1>
-            Command <span className="hero-highlight">autonomous work.</span>
+            Run a <span className="hero-highlight">lean control plane.</span>
             <br />
-            Keep human oversight.
+            Keep autonomy visible.
           </h1>
           <p>
-            Track tasks, approvals, and agent health in one unified command
-            center. Get real-time signals when work changes, without losing the
-            thread of execution.
+            Track approvals, boards, agents, gateways, and live operational
+            signals in one place. Start solo, stay in control, and expand only
+            when the operation actually needs it.
           </p>
 
           <div className="hero-actions">
@@ -56,43 +56,43 @@ export function LandingHero() {
                     signUpForceRedirectUrl="/boards"
                   >
                     <button type="button" className="btn-large primary">
-                      Open Boards <ArrowIcon />
+                      Open Dashboard <ArrowIcon />
                     </button>
                   </SignInButton>
                   <SignInButton
                     mode="modal"
-                    forceRedirectUrl="/boards/new"
-                    signUpForceRedirectUrl="/boards/new"
+                    forceRedirectUrl="/boards"
+                    signUpForceRedirectUrl="/boards"
                   >
                     <button type="button" className="btn-large secondary">
-                      Create Board
+                      Open Boards
                     </button>
                   </SignInButton>
                 </>
               ) : (
                 <>
-                  <Link href="/boards" className="btn-large primary">
-                    Open Boards <ArrowIcon />
+                  <Link href="/dashboard" className="btn-large primary">
+                    Open Dashboard <ArrowIcon />
                   </Link>
-                  <Link href="/boards/new" className="btn-large secondary">
-                    Create Board
+                  <Link href="/boards" className="btn-large secondary">
+                    Open Boards
                   </Link>
                 </>
               )}
             </SignedOut>
 
             <SignedIn>
-              <Link href="/boards" className="btn-large primary">
-                Open Boards <ArrowIcon />
+              <Link href="/dashboard" className="btn-large primary">
+                Open Dashboard <ArrowIcon />
               </Link>
-              <Link href="/boards/new" className="btn-large secondary">
-                Create Board
+              <Link href="/boards" className="btn-large secondary">
+                Open Boards
               </Link>
             </SignedIn>
           </div>
 
           <div className="hero-features">
-            {["Agent-First Operations", "Approval Queues", "Live Signals"].map(
+            {["Solo-First Ops", "Approval Queues", "Live Signals"].map(
               (label) => (
                 <div key={label} className="hero-feature">
                   <div className="feature-icon">✓</div>
@@ -112,16 +112,16 @@ export function LandingHero() {
             </div>
           </div>
           <div className="surface-subtitle">
-            <h3>Ship work without losing the thread.</h3>
+            <h3>Run operations without losing the thread.</h3>
             <p>
-              Tasks, approvals, and agent status stay synced across the board.
+              Boards, approvals, and agent status stay visible while autonomy stays controlled.
             </p>
           </div>
           <div className="metrics-row">
             {[
               { label: "Boards", value: "12" },
               { label: "Agents", value: "08" },
-              { label: "Tasks", value: "46" },
+              { label: "Approvals", value: "06" },
             ].map((item) => (
               <div key={item.label} className="metric">
                 <div className="metric-value">{item.value}</div>
@@ -131,11 +131,11 @@ export function LandingHero() {
           </div>
           <div className="surface-content">
             <div className="content-section">
-              <h4>Board — In Progress</h4>
+              <h4>Operations — In Progress</h4>
               {[
-                "Cut release candidate",
-                "Triage approvals backlog",
-                "Stabilize agent handoffs",
+                "Review pending approvals",
+                "Stabilize gateway visibility",
+                "Tighten agent handoffs",
               ].map((title) => (
                 <div key={title} className="status-item">
                   <div className="status-icon progress">⊙</div>
@@ -172,9 +172,9 @@ export function LandingHero() {
             <div className="content-section">
               <h4>Signals — Updated Moments Ago</h4>
               {[
-                { text: "Agent Delta moved task to review", time: "Now" },
-                { text: "Growth Ops hit WIP limit", time: "5m" },
-                { text: "Release pipeline stabilized", time: "12m" },
+                { text: "Lead agent moved approval to review", time: "Now" },
+                { text: "Gateway health changed on active board", time: "5m" },
+                { text: "Operations backlog stabilized", time: "12m" },
               ].map((signal) => (
                 <div key={signal.text} className="signal-item">
                   <div className="signal-text">{signal.text}</div>
@@ -190,24 +190,24 @@ export function LandingHero() {
         <div className="features-grid">
           {[
             {
-              title: "Boards as ops maps",
+              title: "Boards as control surfaces",
               description:
-                "Keep tasks, priorities, dependencies, and ownership visible at a glance.",
+                "Keep priorities, dependencies, and execution state visible at a glance.",
             },
             {
-              title: "Approvals that move",
+              title: "Approvals with guardrails",
               description:
-                "Queue, comment, and approve without losing context or slowing execution.",
+                "Review sensitive actions without losing context or freezing the operation.",
             },
             {
-              title: "Realtime signals",
+              title: "Realtime operational signals",
               description:
-                "See work change as it happens: tasks, agent status, and approvals update live.",
+                "See changes as they happen across approvals, agents, gateways, and boards.",
             },
             {
               title: "Audit trail built in",
               description:
-                "Every decision leaves a trail, so the board stays explainable and reviewable.",
+                "Every meaningful action leaves a trail, so autonomy stays explainable and reviewable.",
             },
           ].map((feature, idx) => (
             <div key={feature.title} className="feature-card">
@@ -223,10 +223,9 @@ export function LandingHero() {
 
       <section className="cta-section">
         <div className="cta-content">
-          <h2>Start with one board. Grow into a control room.</h2>
+          <h2>Start lean. Expand only when the operation needs it.</h2>
           <p>
-            Onboard a board, name a lead agent, and keep approvals and signals
-            visible from day one.
+            Open the dashboard, inspect boards, and keep approvals and signals visible from day one.
           </p>
           <div className="cta-actions">
             <SignedOut>
@@ -238,7 +237,7 @@ export function LandingHero() {
                     signUpForceRedirectUrl="/boards/new"
                   >
                     <button type="button" className="btn-large white">
-                      Create Board
+                      Open Dashboard
                     </button>
                   </SignInButton>
                   <SignInButton
@@ -247,28 +246,28 @@ export function LandingHero() {
                     signUpForceRedirectUrl="/boards"
                   >
                     <button type="button" className="btn-large outline">
-                      View Boards
+                      Open Boards
                     </button>
                   </SignInButton>
                 </>
               ) : (
                 <>
-                  <Link href="/boards/new" className="btn-large white">
-                    Create Board
+                  <Link href="/dashboard" className="btn-large white">
+                    Open Dashboard
                   </Link>
                   <Link href="/boards" className="btn-large outline">
-                    View Boards
+                    Open Boards
                   </Link>
                 </>
               )}
             </SignedOut>
 
             <SignedIn>
-              <Link href="/boards/new" className="btn-large white">
-                Create Board
+              <Link href="/dashboard" className="btn-large white">
+                Open Dashboard
               </Link>
               <Link href="/boards" className="btn-large outline">
-                View Boards
+                Open Boards
               </Link>
             </SignedIn>
           </div>

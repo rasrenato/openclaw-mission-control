@@ -42,8 +42,8 @@ export function LandingShell({ children }: { children: ReactNode }) {
                 <>
                   <SignInButton
                     mode="modal"
-                    forceRedirectUrl="/onboarding"
-                    signUpForceRedirectUrl="/onboarding"
+                    forceRedirectUrl="/dashboard"
+                    signUpForceRedirectUrl="/dashboard"
                   >
                     <button type="button" className="btn-secondary">
                       Sign In
@@ -51,21 +51,21 @@ export function LandingShell({ children }: { children: ReactNode }) {
                   </SignInButton>
                   <SignInButton
                     mode="modal"
-                    forceRedirectUrl="/onboarding"
-                    signUpForceRedirectUrl="/onboarding"
+                    forceRedirectUrl="/boards"
+                    signUpForceRedirectUrl="/boards"
                   >
                     <button type="button" className="btn-primary">
-                      Start Free Trial
+                      Open Control Plane
                     </button>
                   </SignInButton>
                 </>
               ) : (
                 <>
-                  <Link href="/boards" className="btn-secondary">
-                    Boards
+                  <Link href="/dashboard" className="btn-secondary">
+                    Dashboard
                   </Link>
-                  <Link href="/onboarding" className="btn-primary">
-                    Get started
+                  <Link href="/boards" className="btn-primary">
+                    Open Control Plane
                   </Link>
                 </>
               )}
@@ -90,8 +90,8 @@ export function LandingShell({ children }: { children: ReactNode }) {
         <div className="footer-content">
           <div className="footer-brand">
             <h3>OpenClaw</h3>
-            <p>A calm command center for boards, agents, and approvals.</p>
-            <div className="footer-tagline">Realtime Execution Visibility</div>
+            <p>Lean control plane for boards, approvals, agents, and gateways.</p>
+            <div className="footer-tagline">Solo Operator Visibility</div>
           </div>
 
           <div className="footer-column">
@@ -121,23 +121,23 @@ export function LandingShell({ children }: { children: ReactNode }) {
                   <>
                     <SignInButton
                       mode="modal"
-                      forceRedirectUrl="/onboarding"
-                      signUpForceRedirectUrl="/onboarding"
+                      forceRedirectUrl="/dashboard"
+                      signUpForceRedirectUrl="/dashboard"
                     >
                       <button type="button">Sign In</button>
                     </SignInButton>
                     <SignInButton
                       mode="modal"
-                      forceRedirectUrl="/onboarding"
-                      signUpForceRedirectUrl="/onboarding"
+                      forceRedirectUrl="/boards"
+                      signUpForceRedirectUrl="/boards"
                     >
-                      <button type="button">Create Account</button>
+                      <button type="button">Open Control Plane</button>
                     </SignInButton>
                   </>
                 ) : (
                   <Link href="/boards">Boards</Link>
                 )}
-                <Link href="/onboarding">Onboarding</Link>
+                <Link href="/dashboard">Dashboard</Link>
               </SignedOut>
               <SignedIn>
                 <Link href="/boards">Open Boards</Link>
