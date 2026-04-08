@@ -46,8 +46,24 @@ Core operational areas:
 - Platform teams running OpenClaw in self-hosted or internal environments.
 - Operations and engineering teams that need clear approval and auditability controls.
 - Organizations that want API-accessible operations without losing a usable web UI.
+- Solo operators who want a lean control plane for visibility, approvals, and gateway-aware operations.
 
 ## Get started in minutes
+
+### Recommended path for solo operators
+
+If you are a single operator running Mission Control next to an existing OpenClaw installation, start with the lean VPS path instead of treating the project like a full team platform on day one.
+
+Read first:
+- [`docs/deployment/solo-operator-vps.md`](./docs/deployment/solo-operator-vps.md)
+- [`docs/operations/solo-mode-plan.md`](./docs/operations/solo-mode-plan.md)
+
+This path favors:
+- local auth
+- manual and reviewable setup
+- low blast radius
+- gradual adoption
+
 
 ### Option A: One-command production-style bootstrap
 
@@ -143,6 +159,9 @@ docker compose -f compose.yml --env-file .env down
 ```
 
 ## Authentication
+
+Recommended first deployment for self-hosted solo use:
+- `local`
 
 Mission Control supports two authentication modes:
 

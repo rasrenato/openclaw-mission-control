@@ -2,6 +2,8 @@
 
 This section covers deploying Mission Control in self-hosted environments.
 
+For a single-operator VPS running alongside an existing OpenClaw installation, start with [`solo-operator-vps.md`](./solo-operator-vps.md).
+
 > **Goal**
 > A simple, reproducible deploy that preserves the Postgres volume and supports safe upgrades.
 
