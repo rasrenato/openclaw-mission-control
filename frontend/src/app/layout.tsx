@@ -11,7 +11,7 @@ import { GlobalLoader } from "@/components/ui/global-loader";
 
 export const metadata: Metadata = {
   title: "OpenClaw Mission Control",
-  description: "A calm command center for every task.",
+  description: "Lean control plane for boards, approvals, agents, and gateways.",
 };
 
 const bodyFont = IBM_Plex_Sans({
