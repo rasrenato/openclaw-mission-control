@@ -11,6 +11,10 @@ import { useAuth } from "@/auth/clerk";
 import { ApiError } from "@/api/mutator";
 import { useCreateBoardApiV1BoardsPost } from "@/api/generated/boards/boards";
 import {
+  type healthzHealthzGetResponse,
+  useHealthzHealthzGet,
+} from "@/api/generated/default/default";
+import {
   type listBoardGroupsApiV1BoardGroupsGetResponse,
   useListBoardGroupsApiV1BoardGroupsGet,
 } from "@/api/generated/board-groups/board-groups";
@@ -19,6 +23,7 @@ import {
   useListGatewaysApiV1GatewaysGet,
 } from "@/api/generated/gateways/gateways";
 import { useOrganizationMembership } from "@/lib/use-organization-membership";
+import { isSoloProfile } from "@/lib/runtime-profile";
 import type { BoardGroupRead } from "@/api/generated/model";
 import { DashboardPageLayout } from "@/components/templates/DashboardPageLayout";
 import { Button } from "@/components/ui/button";
@@ -38,6 +43,19 @@ export default function NewBoardPage() {
   const { isSignedIn } = useAuth();
 
   const { isAdmin } = useOrganizationMembership(isSignedIn);
+  const healthQuery = useHealthzHealthzGet<healthzHealthzGetResponse, ApiError>(
+    {
+      query: {
+        enabled: Boolean(isSignedIn),
+        refetchOnMount: "always",
+        retry: false,
+      },
+      request: { cache: "no-store" },
+    },
+  );
+  const soloProfile = isSoloProfile(
+    (healthQuery.data?.data as Record<string, unknown> | undefined)?.profile,
+  );
 
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
@@ -155,7 +173,11 @@ export default function NewBoardPage() {
         signUpForceRedirectUrl: "/boards/new",
       }}
       title="Create board"
-      description="Boards organize tasks and agents by mission context."
+      description={
+        soloProfile
+          ? "Create a board with lean defaults for a solo operator workflow."
+          : "Boards organize tasks and agents by mission context."
+      }
       isAdmin={isAdmin}
       adminOnlyMessage="Only organization owners and admins can create boards."
     >
@@ -198,7 +220,7 @@ export default function NewBoardPage() {
           <div className="grid gap-6 md:grid-cols-2">
             <div className="space-y-2">
               <label className="text-sm font-medium text-slate-900">
-                Board group
+                {soloProfile ? "Board group (advanced)" : "Board group"}
               </label>
               <SearchableSelect
                 ariaLabel="Select board group"
@@ -214,7 +236,9 @@ export default function NewBoardPage() {
                 disabled={isLoading}
               />
               <p className="text-xs text-slate-500">
-                Optional. Groups increase cross-board visibility.
+                {soloProfile
+                  ? "Optional. Most solo setups should leave this empty at first."
+                  : "Optional. Groups increase cross-board visibility."}
               </p>
             </div>
           </div>
@@ -226,12 +250,22 @@ export default function NewBoardPage() {
             <Textarea
               value={description}
               onChange={(event) => setDescription(event.target.value)}
-              placeholder="What context should the lead agent know before onboarding?"
+              placeholder={
+                soloProfile
+                  ? "Describe the mission, constraints, and what the lead agent should optimize for."
+                  : "What context should the lead agent know before onboarding?"
+              }
               className="min-h-[120px]"
               disabled={isLoading}
             />
           </div>
         </div>
+
+        {soloProfile ? (
+          <div className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800">
+            Start lean. Pick a gateway, create one board, and let onboarding fill in the lead-agent details after creation.
+          </div>
+        ) : null}
 
         {gateways.length === 0 ? (
           <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
@@ -262,7 +296,7 @@ export default function NewBoardPage() {
             Cancel
           </Button>
           <Button type="submit" disabled={isLoading || !isFormReady}>
-            {isLoading ? "Creating…" : "Create board"}
+            {isLoading ? "Creating…" : soloProfile ? "Create lean board" : "Create board"}
           </Button>
         </div>
       </form>
